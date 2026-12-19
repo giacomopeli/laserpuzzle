@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{base}}{{path}}">
+<link rel="alternate" hreflang="en" href="{{base}}about/">
+<link rel="alternate" hreflang="it" href="{{base}}info/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{base}}{{path}}">
+<meta property="og:image" content="{{base}}preview.png">
+<meta name="twitter:card" content="summary_large_image">
+{{icon}}
+<style>
+:root{color-scheme:light dark;--bg:#f8f9f8;--text:#1b2324;--mute:#5a6769;--line:#d0d6d5;--acc:#0d6b63;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#131718;--text:#e4e9e8;--mute:#99a6a6;--line:#343c3e;--acc:#5fc4b7;--on:#0a2320}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+main,nav,footer{max-width:760px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;padding-top:20px;font-size:15px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:44px 0 14px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 8px}
+p{margin:0 0 14px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:5px 0}
+a{color:var(--acc)}
+.go{display:inline-block;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none;padding:11px 20px;border-radius:8px;margin:8px 14px 8px 0}
+img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin:26px 0}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:48px;padding-top:16px;padding-bottom:40px}
+</style>
+</head>
+<body>
+<nav><a href="../">LaserPuzzle</a><a href="../{{otherPath}}" hreflang="{{otherLang}}">{{otherName}}</a></nav>
+<main>
+{{content}}
+</main>
+<footer>© 2026 Giacomo Peli. <a href="https://github.com/giacomopeli/laserpuzzle">GitHub</a>, Apache License 2.0.</footer>
+</body>
+</html>

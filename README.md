@@ -91,6 +91,7 @@ npm test        # geometry engine and browser tests
 | `scripts/build.js` | Merges the sources into a single file |
 | `tests/motore.js` | 161 setting combinations, several variants each |
 | `tests/browser.js` | SVG and DXF comparison, interface tests |
+| `sito/` | Website pages and search engine tags |
 | `windows/` | Executable source and icon |
 
 Every puzzle is a planar graph in which each shared edge exists only once. Preview, SVG, DXF and checks all derive from that same model, so adjacent pieces cannot produce overlapping lines.
