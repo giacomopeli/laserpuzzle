@@ -1,0 +1,35 @@
+# Crea la release della versione indicata in package.json, se non esiste ancora
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'giacomopeli/laserpuzzle'
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          v=$(node -p "require('./package.json').version")
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" >/dev/null 2>&1; then echo "nuova=no" >> "$GITHUB_OUTPUT"; else echo "nuova=si" >> "$GITHUB_OUTPUT"; fi
+      - name: Collaudo, compilazione e release
+        if: steps.v.outputs.nuova == 'si'
+        run: |
+          v=${{ steps.v.outputs.v }}
+          node scripts/build.js
+          git diff --exit-code
+          node tests/motore.js
+          cmd //c "windows\\crea-exe.cmd auto"
+          cp LaserPuzzle.html "LaserPuzzle-$v.html"
+          gh release create "v$v" "LaserPuzzle-$v.exe" "LaserPuzzle-$v.html" --target "$GITHUB_SHA" --title "LaserPuzzle $v" \
+            --notes "**LaserPuzzle-$v.exe**: for Windows 10 and 11. **LaserPuzzle-$v.html**: the same application, to open in a browser on any system."

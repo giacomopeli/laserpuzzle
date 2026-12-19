@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<!--
+  LaserPuzzle __VERSIONE__
+  Copyright 2026 Giacomo Peli - https://github.com/giacomopeli/laserpuzzle
+  Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+  Redistributed or modified versions must keep this notice and the NOTICE file.
+-->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaserPuzzle</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%230d6b63%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M13%2022h13a7.500%207.500%200%201%201%2012%200h11v11a7.500%207.500%200%201%200%200%2012v7H13z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{color-scheme:light;--bg:#dfe3e3;--panel:#f8f9f8;--raise:#fff;--line:#d0d6d5;--soft:#e9eded;--text:#1b2324;--mute:#5a6769;--acc:#0d6b63;--acc-h:#0a564f;--on-acc:#fff;--ok:#1d7a3e;--warn:#965a00;--err:#b3261e;--grid:#cbd1d1;--paper:#fffefb;--shadow:0 1px 2px #0b1a1a1f,0 10px 30px #0b1a1a24}
+:root[data-theme=dark]{color-scheme:dark;--bg:#131718;--panel:#1c2122;--raise:#262c2e;--line:#343c3e;--soft:#283031;--text:#e4e9e8;--mute:#99a6a6;--acc:#5fc4b7;--acc-h:#7ad3c7;--on-acc:#0a2320;--ok:#6ccb8b;--warn:#e7b25b;--err:#ff8a80;--grid:#262d2e;--paper:#f6f4ee;--shadow:0 12px 36px #0009}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:13px/1.4 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--bg);display:grid;grid-template:48px minmax(0,1fr) 28px/312px minmax(0,1fr) 264px;grid-template-areas:"top top top" "side view info" "stat stat stat";overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+
+header{grid-area:top;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;margin-right:auto;white-space:nowrap}
+.brand svg{width:24px;height:24px;color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:32px;padding:0 13px;border:1px solid var(--line);border-radius:6px;background:var(--raise);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.pri:hover{background:var(--acc-h);border-color:var(--acc-h)}
+.btn.ico{width:32px;padding:0}
+select.btn{padding:0 8px;font-weight:500}
+.btn svg{width:16px;height:16px;flex:none}
+
+aside{background:var(--panel);min-height:0;display:flex;flex-direction:column}
+#side{grid-area:side;border-right:1px solid var(--line)}
+#info{grid-area:info;border-left:1px solid var(--line);overflow-y:auto}
+.scroll{flex:1;overflow-y:auto;min-height:0;scrollbar-width:thin}
+#info{scrollbar-width:thin}
+.sec{border-bottom:1px solid var(--line);padding:10px 16px 12px}
+.sec h2{font-size:13px;font-weight:600;margin:0 0 7px;display:flex;align-items:center;justify-content:space-between;min-height:20px}
+.types{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.types button,.seg button{border:1px solid var(--line);background:var(--raise);border-radius:6px;cursor:pointer}
+.types button{padding:7px 0 5px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
+.types svg{width:30px;height:30px}
+.types button:hover,.seg button:hover{border-color:var(--mute)}
+[aria-pressed=true],[aria-checked=true]{border-color:var(--acc)!important;box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc);font-weight:600}
+.f{margin-top:6px}.f:first-of-type{margin-top:0}
+.f .r{display:flex;align-items:center;gap:8px;min-height:28px}
+.f label{flex:1}
+.f .n{display:flex;align-items:center;border:1px solid var(--line);border-radius:5px;background:var(--raise);height:28px;width:88px}
+.f .n:focus-within{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.f .n.bad{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.f input[type=number]{border:0;background:none;outline:0;width:100%;min-width:0;text-align:right;padding:0 2px 0 6px;appearance:textfield;-moz-appearance:textfield}
+.f input::-webkit-inner-spin-button{display:none}
+.f .u{color:var(--mute);padding:0 7px 0 2px;font-size:12px;min-width:26px}
+input[type=range]{appearance:none;width:100%;height:16px;margin:0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--raise);border:3px solid var(--acc)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--acc)}
+input[type=range]::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:var(--raise);border:3px solid var(--acc)}
+.f.off{opacity:.42}.f.off *{cursor:not-allowed}
+.hint{color:var(--mute);font-size:12px;margin:8px 0 0}
+.sw{appearance:none;width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;margin:0;cursor:pointer;flex:none;transition:background .12s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0005;transition:left .12s}
+.sw:checked{background:var(--acc)}.sw:checked::after{left:16px}
+.seg{display:flex;gap:5px;margin-top:5px}
+.seg button{flex:1;min-height:30px;padding:4px 3px;font-size:12px;line-height:1.2}
+.seg svg{width:40px;height:20px;display:block;margin:2px auto 3px}
+.act{border-top:1px solid var(--line);padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act .btn{height:36px;padding:0 6px}
+.act label{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.pending #recalc{box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 55%,transparent)}
+
+main{grid-area:view;position:relative;min-width:0;min-height:0;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+canvas.drag{cursor:grabbing}
+.float{position:absolute;display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px;box-shadow:0 2px 8px #0002}
+.float .btn{height:28px;border-color:transparent;background:none;font-weight:500;padding:0 9px}
+.float .btn.ico{width:28px;padding:0}
+.float .btn:hover{background:var(--soft)}
+#modes{left:34px;top:34px}#zoom{right:12px;bottom:12px;align-items:center}
+#zv{min-width:46px;text-align:center;font-size:12px}
+
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:600}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.chk li{display:grid;grid-template-columns:16px 1fr;gap:8px}
+.chk svg{width:16px;height:16px;margin-top:1px}
+.chk b{font-weight:600;display:block}.chk span{color:var(--mute);font-size:12px}
+.ok svg{color:var(--ok)}.warn svg{color:var(--warn)}.err svg{color:var(--err)}.note svg{color:var(--mute)}
+.lay{display:grid;gap:8px}.lay label{display:flex;align-items:center;gap:9px}
+.lay i{width:14px;height:14px;border-radius:3px;border:1px solid #8886}
+.lay em{font-style:normal;color:var(--mute);margin-left:auto}
+.lay input{accent-color:var(--acc);margin:0;width:15px;height:15px}
+
+footer{grid-area:stat;background:var(--panel);border-top:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 14px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden}
+#stMsg{margin-left:auto}
+#stMsg.bad{color:var(--err);font-weight:600}
+
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);max-width:620px;width:calc(100vw - 32px);padding:22px 26px;box-shadow:var(--shadow)}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0 0 4px;font-size:18px}dialog h3{font-size:14px;margin:18px 0 4px}
+dialog p,dialog ol{margin:0 0 6px;line-height:1.55}dialog ol{padding-left:20px}
+dialog form{text-align:right;margin-top:16px}dialog a{color:var(--acc)}
+
+@media(max-width:1080px){body{grid-template:48px minmax(0,1fr) auto 28px/300px minmax(0,1fr);grid-template-areas:"top top" "side view" "side info" "stat stat"}#info{border-left:0;border-top:1px solid var(--line);max-height:34vh;display:grid;grid-template-columns:1fr 1.3fr 1fr}#info .sec{border-bottom:0;border-right:1px solid var(--line)}}
+@media(max-width:760px){html,body{height:auto}body{display:block;overflow:auto}header{position:sticky;top:0;z-index:5;min-height:52px;flex-wrap:wrap;padding:8px 12px}.brand span,.lbl{display:none}main{height:56vh}#side,#info{border:0;max-height:none;display:block}#info .sec{border-right:0;border-bottom:1px solid var(--line)}.scroll{overflow:visible}.act{position:sticky;bottom:0;background:var(--panel)}footer{height:28px}#stPos,#stPc{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h18v16H3zM12 4v4.2c-1.6-1-3.6-.2-3.6 1.8s2 2.800 3.600 1.800V20M3 12h5.500M15.500 12H21"/></svg>
+    <span>LaserPuzzle</span>
+  </div>
+  <select class="btn" id="lang" aria-label="Lingua"><option value="it">Italiano</option><option value="en">English</option></select>
+  <button class="btn ico" id="theme" title="Tema chiaro / scuro" aria-label="Cambia tema"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
+  <button class="btn" id="reset" title="Torna ai valori iniziali"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v3.500h3.500M3.300 6.300A5.500 5.500 0 1 1 2.600 9"/></svg><span class="lbl">Ripristina</span></button>
+  <button class="btn" id="help"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.300"/><path d="M6.200 6.300a1.900 1.900 0 1 1 2.700 1.700c-.6.3-.9.7-.9 1.300M8 11.500v.01"/></svg><span class="lbl">Guida</span></button>
+  <button class="btn" id="dxf">Esporta DXF</button>
+  <button class="btn pri" id="svg">Esporta SVG</button>
+</header>
+
+<main id="view">
+  <canvas id="cv" aria-label="Anteprima del puzzle"></canvas>
+  <div class="float" id="modes" role="group" aria-label="Vista">
+    <button class="btn" data-view="lines">Tracciati</button><button class="btn" data-view="pieces">Pezzi</button>
+  </div>
+  <div class="float" id="zoom">
+    <button class="btn ico" id="zo" aria-label="Riduci">−</button><span id="zv" class="num"></span><button class="btn ico" id="zi" aria-label="Ingrandisci">+</button>
+    <button class="btn" id="fit" title="Tasto F">Adatta</button>
+  </div>
+</main>
+
+<aside id="side">
+  <div class="scroll" id="form"></div>
+  <div class="act">
+    <button class="btn pri" id="recalc" title="Tasto R"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M13.500 2.500V6H10M2.500 13.500V10H6M13 6A5.300 5.300 0 0 0 3.600 4.700M3 10a5.300 5.300 0 0 0 9.400 1.300"/></svg>Ricalcola</button>
+    <button class="btn" id="vary" title="Nuovo seme casuale (tasto N)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500"><rect x="2" y="2" width="12" height="12" rx="2.500"/><g fill="currentColor" stroke="none"><circle cx="5.500" cy="5.500" r="1.100"/><circle cx="10.500" cy="10.500" r="1.100"/><circle cx="8" cy="8" r="1.100"/></g></svg>Nuova variante</button>
+    <label>Ricalcolo automatico <input type="checkbox" class="sw" id="auto" checked></label>
+  </div>
+</aside>
+
+<aside id="info">
+  <div class="sec"><h2>Risultato</h2><dl class="num" id="res"></dl></div>
+  <div class="sec"><h2>Controlli</h2><ul class="chk" id="chk"></ul></div>
+  <div class="sec"><h2>Livelli esportati</h2><div class="lay num" id="lay"></div></div>
+</aside>
+
+<footer class="num"><span id="stPos">X – Y –</span><span id="stPc"></span><span id="stMsg" role="status"></span></footer>
+
+<dialog id="dlg">
+  <div lang="it">
+  <h2>Guida rapida</h2>
+  <h3>Importare in LightBurn</h3>
+  <p>File → Importa, scegli l'SVG. I colori diventano livelli: nero incisione, verde numeri, rosso taglio interno, blu bordi. Mantieni quest'ordine e dai a nero e verde una potenza bassa in modalità linea: devono segnare, non tagliare. Se usi il DXF, l'unità di importazione deve essere in millimetri.</p>
+  <h3>Importare in Inkscape</h3>
+  <p>Apri direttamente l'SVG: misure e livelli sono già impostati. Le linee sono sottilissime; per vederle usa Visualizza → Modalità visualizzazione → Contorno.</p>
+  <p>In entrambi i casi controlla che l'ingombro corrisponda a quello indicato in "Foglio" prima di tagliare.</p>
+  <h3>Che cos'è il kerf</h3>
+  <p>È la larghezza del materiale bruciato dal raggio. Per misurarlo, taglia una striscia larga 100 mm in 10 pezzi con 9 tagli interni, riaccostali e misura: (100 − larghezza misurata) ÷ 9. I bordi esterni della striscia non devono essere ritagliati.</p>
+  <ol>
+    <li><b>Linea unica</b>: un solo passaggio fra due pezzi. Veloce e senza sprechi; corregge i bordi esterni, ma fra i pezzi resta un gioco pari al kerf. Nessun programma può toglierlo con un taglio condiviso.</li>
+    <li><b>Pezzi separati</b>: ogni pezzo è distanziato e allargato di metà kerf, per un incastro preciso. Richiede più materiale e più tempo. Il gioco indica quanto lasco deve essere l'incastro.</li>
+  </ol>
+  <h3>Crediti</h3>
+  <p><a href="https://github.com/giacomopeli/laserpuzzle" target="_blank" rel="noopener">LaserPuzzle</a> __VERSIONE__, © 2026 Giacomo Peli. Software open source con licenza Apache 2.0.</p>
+  <p>La curva dell'incastro classico viene dal generatore di <a href="https://github.com/Draradech/jigsaw" target="_blank" rel="noopener">Draradech</a>.</p>
+  </div>
+  <div lang="en" hidden>
+  <h2>Quick guide</h2>
+  <h3>Importing into LightBurn</h3>
+  <p>File → Import, then choose the SVG. Colours become layers: black for engraving, green for numbers, red for inner cuts, blue for borders. Keep this order and give black and green low power in line mode: they should mark, not cut. If you use the DXF, the import unit must be millimetres.</p>
+  <h3>Importing into Inkscape</h3>
+  <p>Open the SVG directly: size and layers are already set. The lines are extremely thin; to see them, switch the display mode to Outline from the View menu.</p>
+  <p>In both cases, check that the overall size matches the one shown under "Sheet" before cutting.</p>
+  <h3>What kerf is</h3>
+  <p>It is the width of material burnt away by the beam. To measure it, cut a 100 mm wide strip into 10 pieces with 9 inner cuts, push them back together and measure: (100 − measured width) ÷ 9. Do not recut the outer edges of the strip.</p>
+  <ol>
+    <li><b>Single line</b>: one pass between two pieces. Fast, with no waste; it corrects the outer edges, but a gap equal to the kerf remains between pieces. No software can remove it with a shared cut.</li>
+    <li><b>Separate pieces</b>: each piece is spaced apart and enlarged by half the kerf, for a precise fit. It takes more material and time. Clearance sets how loose the fit should be.</li>
+  </ol>
+  <h3>Credits</h3>
+  <p><a href="https://github.com/giacomopeli/laserpuzzle" target="_blank" rel="noopener">LaserPuzzle</a> __VERSIONE__, © 2026 Giacomo Peli. Open source software under the Apache License 2.0.</p>
+  <p>The classic tab curve comes from the generator by <a href="https://github.com/Draradech/jigsaw" target="_blank" rel="noopener">Draradech</a>.</p>
+  </div>
+  <form method="dialog"><button class="btn pri" id="dlgClose">Chiudi</button></form>
+</dialog>
+
+<script>
+/*__CORE__*/
+</script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const DEF = { type:'classic', w:200, h:150, cols:6, rows:4, diameter:200, rings:3, sectors:6, hub:28, hole:0, adaptive:true, pieces:30, regular:50, band:42, breaks:15, symmetry:true, engrave:true, hexEdge:'trim', hexRegular:false, radius:4, tabStyle:'classic', tabSize:20, jitter:4, seed:42, wall:2, frame:true, frameW:12, base:false, kerfOn:false, kerf:0.15, kerfMode:'single', clearance:0.05, spacing:3, numbers:false, numSize:5 };
+const KEY = 'laserpuzzle-1';
+let P = { ...DEF }, ui = { view:'lines', auto:true, theme:null };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { for (const k in DEF) if (typeof s.P[k] === typeof DEF[k]) P[k] = s.P[k]; Object.assign(ui, s.ui); } } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ P, ui })); } catch {} };
+
+/* ---------------- Lingue ----------------
+   Le frasi italiane fanno da chiave; {0}, {1}... sono i valori. */
+const EN = {
+  "Lingua": "Language",
+  "Tema chiaro / scuro": "Light / dark theme",
+  "Cambia tema": "Change theme",
+  "Torna ai valori iniziali": "Back to the initial values",
+  "Ripristina": "Reset",
+  "Guida": "Guide",
+  "Esporta DXF": "Export DXF",
+  "Esporta SVG": "Export SVG",
+  "Anteprima del puzzle": "Puzzle preview",
+  "Vista": "View",
+  "Tracciati": "Paths",
+  "Pezzi": "Pieces",
+  "Riduci": "Zoom out",
+  "Ingrandisci": "Zoom in",
+  "Adatta": "Fit",
+  "Tasto F": "F key",
+  "Tasto R": "R key",
+  "Ricalcola": "Recalculate",
+  "Nuovo seme casuale (tasto N)": "New random seed (N key)",
+  "Nuova variante": "New variant",
+  "Ricalcolo automatico": "Automatic recalculation",
+  "Risultato": "Result",
+  "Controlli": "Checks",
+  "Livelli esportati": "Exported layers",
+  "Chiudi": "Close",
+  "Tipo di puzzle": "Puzzle type",
+  "Tipo": "Type",
+  "Classico": "Classic",
+  "Esagoni": "Hexagons",
+  "Cerchio": "Circle",
+  "Celtico": "Celtic",
+  "Voronoi": "Voronoi",
+  "Forma": "Shape",
+  "Coda": "Dovetail",
+  "Freccia": "Arrow",
+  "Dritto": "Straight",
+  "Dimensioni del puzzle": "Puzzle size",
+  "Larghezza": "Width",
+  "Altezza": "Height",
+  "Diametro": "Diameter",
+  "Raccordo angoli": "Corner radius",
+  "Suddivisione": "Division",
+  "Colonne": "Columns",
+  "Righe": "Rows",
+  "Bordo": "Edge",
+  "Rettilineo": "Straight edge",
+  "A nido d'ape": "Honeycomb",
+  "Esagoni regolari": "Regular hexagons",
+  "Se attivo, le misure si adattano per non deformarli.": "When on, the size adapts so they are not distorted.",
+  "Anelli": "Rings",
+  "Spicchi interni": "Inner sectors",
+  "Più spicchi verso l'esterno": "More sectors outwards",
+  "Disco centrale": "Centre disc",
+  "Foro centrale": "Centre hole",
+  "Numero di pezzi": "Number of pieces",
+  "Uniformità": "Uniformity",
+  "Larghezza nastro": "Band width",
+  "Deviazioni del nodo": "Knot deviations",
+  "Disegno simmetrico": "Symmetric design",
+  "Filetti incisi sui nastri": "Engraved lines on bands",
+  "Incastri": "Tabs",
+  "Dimensione": "Size",
+  "Irregolarità": "Irregularity",
+  "Spessore minimo": "Minimum thickness",
+  "Gli incastri che lascerebbero meno materiale vengono ridotti.": "Tabs that would leave less material are made smaller.",
+  "Numeri sui pezzi": "Numbers on pieces",
+  "Altezza cifre": "Digit height",
+  "Livello verde da incidere. Nei pezzi piccoli le cifre si riducono da sole.": "Green layer to engrave. Digits shrink automatically on small pieces.",
+  "Cornice": "Frame",
+  "Spessore": "Thickness",
+  "Aggiungi fondo d'appoggio": "Add backing board",
+  "Compensazione kerf": "Kerf compensation",
+  "Larghezza del raggio": "Beam width",
+  "Metodo": "Method",
+  "Linea unica": "Single line",
+  "Pezzi separati": "Separate pieces",
+  "Gioco desiderato": "Clearance",
+  "Distanza fra i pezzi": "Spacing between pieces",
+  "Variante": "Variant",
+  "Seme": "Seed",
+  "Lo stesso seme ridà sempre lo stesso puzzle.": "The same seed always gives the same puzzle.",
+  "Disattivata: le linee sono esportate alla misura nominale.": "Off: lines are exported at nominal size.",
+  "Corregge i bordi esterni. Fra i pezzi resta un gioco pari al kerf.": "Corrects the outer edges. A gap equal to the kerf remains between pieces.",
+  "Ogni pezzo è allargato di metà kerf e disposto da solo sul foglio.": "Each piece is enlarged by half the kerf and placed on its own on the sheet.",
+  "Errore di calcolo: prova a cambiare i parametri": "Calculation error: try changing the settings",
+  "Calcolato in {0} ms": "Calculated in {0} ms",
+  "Modifiche in sospeso: premi Ricalcola": "Pending changes: press Recalculate",
+  "Puzzle": "Puzzle",
+  "Foglio": "Sheet",
+  "Lato medio": "Average side",
+  "Taglio": "Cutting",
+  "Incisione": "Engraving",
+  "Linee doppie": "Double lines",
+  "Nessuna linea doppia": "No double lines",
+  "{0} tratti sovrapposti": "{0} overlapping segments",
+  "Ogni pezzo ha il suo contorno": "Each piece has its own outline",
+  "Ogni bordo condiviso è tagliato una volta": "Each shared edge is cut once",
+  "Tagli che si incrociano": "Crossing cuts",
+  "Nessun incrocio": "No crossings",
+  "{0} incroci: riduci gli incastri": "{0} crossings: reduce the tab size",
+  "I tagli si toccano solo nei vertici": "Cuts only meet at vertices",
+  "Tutti i pezzi si staccano": "All pieces come apart",
+  "Pezzi non chiusi": "Pieces not closed",
+  "{0} contorni chiusi": "{0} closed outlines",
+  "Cambia seme o suddivisione": "Change the seed or the division",
+  "Gli incastri tengono": "Tabs hold",
+  "Tenuta debole": "Weak hold",
+  "Aggancio minimo {0} mm, gioco {1} mm": "Minimum grip {0} mm, clearance {1} mm",
+  "{0} incastri ridotti": "{0} tabs reduced",
+  "Per lasciare almeno {0} mm di materiale": "To leave at least {0} mm of material",
+  "Nessun incastro": "No tabs",
+  "I pezzi sono solo accostati": "Pieces simply sit side by side",
+  "{0} lati senza incastro": "{0} edges without tabs",
+  "Troppo corti per un incastro resistente": "Too short for a sturdy tab",
+  "{0} pezzi senza numero": "{0} pieces without a number",
+  "Troppo stretti per cifre leggibili": "Too narrow for readable digits",
+  "Tutti i pezzi sono numerati": "All pieces are numbered",
+  "{0} numeri rimpiccioliti per starci": "{0} numbers made smaller to fit",
+  "Da 1 a {0}, lontano dai tagli": "From 1 to {0}, clear of the cuts",
+  "Raccordo limitato a {0} mm": "Radius limited to {0} mm",
+  "Di più taglierebbe i pezzi vicini": "More would cut into nearby pieces",
+  "Cerchi concentrici: raggio interno {0}, esterno {1} mm.": "Concentric circles: inner radius {0}, outer {1} mm.",
+  "Raccordo esterno {0} mm. Il bordo interno segue gli esagoni.": "Outer radius {0} mm. The inner edge follows the hexagons.",
+  "Raccordi concentrici: interno {0} + {1} = esterno {2} mm.": "Concentric radii: inner {0} + {1} = outer {2} mm.",
+  "Numeri": "Numbers",
+  "Taglio interno": "Inner cuts",
+  "Bordo e cornice": "Border and frame",
+  "Pezzo{0}: {1} × {2} mm, {3} cm²": "Piece{0}: {1} × {2} mm, {3} cm²",
+  "Attiva almeno un livello da esportare": "Enable at least one layer to export",
+  "Esportato {0}": "Exported {0}"
+};
+if (ui.lang !== 'it' && ui.lang !== 'en') ui.lang = /^it/i.test(navigator.language) ? 'it' : 'en';
+const t = (k, ...v) => {
+  let s = k;
+  if (ui.lang === 'en') { if (k in EN) s = EN[k]; else console.warn('Traduzione mancante: ' + k); }
+  return s.replace(/\{(\d)\}/g, (_, i) => v[i]).replace(/ mm/g, '\u00a0mm');
+};
+const loc2 = () => ui.lang === 'en' ? 'en-GB' : 'it-IT';
+const FIXED = new Map();                         // testi e attributi scritti nella pagina
+function applyLang() {
+  document.documentElement.lang = ui.lang; $('lang').value = ui.lang;
+  if (!FIXED.size) {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) {
+      const n = w.currentNode, k = n.data.trim();
+      if (/\p{L}{3}/u.test(k) && k !== 'LaserPuzzle' && !n.parentNode.closest('script,style,option,div[lang],#h__kerf,#h__conc,#res,#chk,#lay,footer')) FIXED.set(n, n.data);
+    }
+    document.querySelectorAll('[title],[aria-label]').forEach(e => ['title', 'aria-label'].forEach(a => { if (e.hasAttribute(a)) FIXED.set({ e, a }, e.getAttribute(a)); }));
+  }
+  for (const [n, k] of FIXED) { const v = k.replace(k.trim(), () => t(k.trim())); if (n.e) n.e.setAttribute(n.a, v); else n.data = v; }
+  document.querySelectorAll('#dlg > div[lang]').forEach(d => d.hidden = d.lang !== ui.lang);
+}
+const nf = (v, d = 1) => v.toLocaleString(loc2(), { minimumFractionDigits: d, maximumFractionDigits: d });
+const nx = v => v.toLocaleString(loc2(), { maximumFractionDigits: 2 });
+
+/* ---------------- Pannello parametri ---------------- */
+const is = (...t) => p => t.includes(p.type);
+const grid = is('classic', 'hex', 'celtic'), rect = p => p.type !== 'circular', tabs = p => p.tabStyle !== 'none';
+const svgI = (d, vb = '0 0 30 30', w = 1.4) => `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">${d}</svg>`;
+const TYPES = [
+  ['classic', 'Classico', '<path d="M3 3h24v24H3zM15 3v4c-2.500-1.500-4 0-4 1.500s1.500 3 4 1.500v9c2.500-1.500 4 0 4 1.500s-1.500 3-4 1.500V27M3 15h3.500c-1.500 2.500 0 4 1.500 4s3-1.500 1.500-4H15h4.500c-1.500-2.500 0-4 1.500-4s3 1.500 1.500 4H27"/>'],
+  ['hex', 'Esagoni', '<path d="M10 3h10l5 9-5 9H10l-5-9zM20 21l3 6M10 21l-3 6M25 12h4M1 12h4"/>'],
+  ['circular', 'Cerchio', '<circle cx="15" cy="15" r="12"/><circle cx="15" cy="15" r="4.500"/><path d="M15 3v7.500M15 19.500V27M4.600 9l6.500 3.750M18.900 17.250l6.500 3.750M4.600 21l6.500-3.750M18.900 12.750L25.400 9"/>'],
+  ['celtic', 'Celtico', '<path d="M3 10C3 5 8 3 12 7l11 11c4 4 4 9-1 9s-6-4-3-7M27 10c0-5-5-7-9-3l-3 3M12 13l-5 5c-4 4-4 9 1 9 3 0 4-1 7-4l5-5M3 10c0 3 2 5 5 8l1 1M27 10c0 3-2 5-5 8"/>'],
+  ['voronoi', 'Voronoi', '<path d="M3 3h24v24H3zM3 11l7 2 4-5-1-5M14 8l7 3 6-3M10 13l1 7-8 3M11 20l6 1 4-10M17 21l2 6M21 11l6 8"/>']];
+const TABS = [['classic', 'Classico', '<path d="M1 16h13c2 0-2-5 0-9s10-4 12 0-2 9 0 9h13"/>'], ['dovetail', 'Coda', '<path d="M1 16h14l-4-12h18l-4 12h14"/>'], ['arrow', 'Freccia', '<path d="M1 18h16v-6h-5l8-10 8 10h-5v6h16"/>'], ['none', 'Dritto', '<path d="M1 12h38"/>']];
+const SECT = [
+  { t:'Tipo di puzzle', f:[{ k:'type', types:1 }] },
+  { t:'Dimensioni del puzzle', f:[
+    { k:'w', l:'Larghezza', u:'mm', a:30, b:1500, sb:600, show:rect }, { k:'h', l:'Altezza', u:'mm', a:30, b:1500, sb:600, show:rect },
+    { k:'diameter', l:'Diametro', u:'mm', a:40, b:1500, sb:600, show:is('circular') },
+    { k:'radius', l:'Raccordo angoli', u:'mm', a:0, b:60, s:.5, show:p => rect(p) && !(p.type === 'hex' && p.hexEdge === 'natural' && !p.frame) }] },
+  { t:'Suddivisione', f:[
+    { k:'cols', l:'Colonne', a:1, b:p => p.type === 'celtic' ? 14 : 40, min:p => p.type === 'celtic' ? 2 : 1, show:grid }, { k:'rows', l:'Righe', a:1, b:p => p.type === 'celtic' ? 14 : 40, min:p => p.type === 'celtic' ? 2 : 1, show:grid },
+    { k:'hexEdge', l:'Bordo', seg:[['trim', 'Rettilineo'], ['natural', 'A nido d\'ape']], show:is('hex') },
+    { k:'hexRegular', l:'Esagoni regolari', sw:1, show:is('hex'), hint:'Se attivo, le misure si adattano per non deformarli.' },
+    { k:'rings', l:'Anelli', a:1, b:12, show:is('circular') }, { k:'sectors', l:'Spicchi interni', a:3, b:24, show:is('circular') },
+    { k:'adaptive', l:'Più spicchi verso l\'esterno', sw:1, show:is('circular') },
+    { k:'hub', l:'Disco centrale', u:'%', a:12, b:60, show:is('circular') }, { k:'hole', l:'Foro centrale', u:'mm', a:0, b:60, s:.5, show:is('circular') },
+    { k:'pieces', l:'Numero di pezzi', a:2, b:500, sb:200, show:is('voronoi') }, { k:'regular', l:'Uniformità', u:'%', a:0, b:100, s:10, show:is('voronoi') },
+    { k:'band', l:'Larghezza nastro', u:'%', a:25, b:55, show:is('celtic') }, { k:'breaks', l:'Deviazioni del nodo', u:'%', a:0, b:50, show:is('celtic') },
+    { k:'symmetry', l:'Disegno simmetrico', sw:1, show:is('celtic') }, { k:'engrave', l:'Filetti incisi sui nastri', sw:1, show:is('celtic') }] },
+  { t:'Incastri', f:[{ k:'tabStyle', tabs:1 }, { k:'tabSize', l:'Dimensione', u:'%', a:10, b:30, show:tabs }, { k:'jitter', l:'Irregolarità', u:'%', a:0, b:13, s:.5, show:tabs },
+    { k:'wall', l:'Spessore minimo', u:'mm', a:.5, b:6, s:.1, show:tabs, hint:'Gli incastri che lascerebbero meno materiale vengono ridotti.' }] },
+  { t:'Numeri sui pezzi', sw:'numbers', f:[{ k:'numSize', l:'Altezza cifre', u:'mm', a:2, b:20, s:.5, en:'numbers', hint:'Livello verde da incidere. Nei pezzi piccoli le cifre si riducono da sole.' }] },
+  { t:'Cornice', sw:'frame', f:[{ k:'frameW', l:'Spessore', u:'mm', a:3, b:60, s:.5, en:'frame' }, { k:'base', l:'Aggiungi fondo d\'appoggio', sw:1, en:'frame' }, { k:'_conc' }] },
+  { t:'Compensazione kerf', sw:'kerfOn', f:[{ k:'kerf', l:'Larghezza del raggio', u:'mm', a:0, b:.6, s:.01, en:'kerfOn' },
+    { k:'kerfMode', l:'Metodo', seg:[['single', 'Linea unica'], ['separate', 'Pezzi separati']], en:'kerfOn' }, { k:'_kerf' },
+    { k:'clearance', l:'Gioco desiderato', u:'mm', a:0, b:.4, s:.01, show:p => p.kerfOn && p.kerfMode === 'separate' },
+    { k:'spacing', l:'Distanza fra i pezzi', u:'mm', a:1, b:20, s:.5, show:p => (p.kerfOn && p.kerfMode === 'separate') || (p.frame && p.base) }] },
+  { t:'Variante', f:[{ k:'seed', l:'Seme', a:1, b:99999, noSlider:1, hint:'Lo stesso seme ridà sempre lo stesso puzzle.' }] }];
+const val = (x, p) => typeof x === 'function' ? x(p) : x;
+const FIELDS = [];
+(function buildForm() {
+  let h = '';
+  SECT.forEach((s, i) => {
+    h += `<section class="sec"><h2>${s.sw ? `<label for="f_${s.sw}">${s.t}</label><input type="checkbox" class="sw" id="f_${s.sw}">` : s.t}</h2>`;
+    for (const f of s.f) {
+      FIELDS.push(f); const id = 'f_' + f.k;
+      h += `<div class="f" id="w_${f.k}">`;
+      if (f.types) h += `<div class="types" role="radiogroup" aria-label="Tipo">${TYPES.map(([v, l, d]) => `<button role="radio" data-k="type" data-v="${v}">${svgI(d)}${l}</button>`).join('')}</div>`;
+      else if (f.tabs) h += `<div class="seg" role="radiogroup" aria-label="Forma">${TABS.map(([v, l, d]) => `<button role="radio" data-k="tabStyle" data-v="${v}">${svgI(d, '0 0 40 20', 1.600)}${l}</button>`).join('')}</div>`;
+      else if (f.seg) h += `<div>${f.l}</div><div class="seg" role="radiogroup" aria-label="${f.l}">${f.seg.map(([v, l]) => `<button role="radio" data-k="${f.k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+      else if (f.sw) h += `<div class="r"><label for="${id}">${f.l}</label><input type="checkbox" class="sw" id="${id}"></div>`;
+      else if (f.l) h += `<div class="r"><label for="${id}">${f.l}</label><div class="n"><input type="number" id="${id}" step="${f.s || 1}"><span class="u">${f.u || ''}</span></div></div>` + (f.noSlider ? '' : `<input type="range" id="s_${f.k}" step="${f.s || 1}" aria-label="${f.l}">`);
+      if (f.hint || f.k[0] === '_') h += `<p class="hint num" id="h_${f.k}">${f.hint || ''}</p>`;
+      h += '</div>';
+    }
+    h += '</section>';
+  });
+  $('form').innerHTML = h;
+})();
+const SW = ['frame', 'kerfOn', 'numbers', ...FIELDS.filter(f => f.sw).map(f => f.k)], NUM = FIELDS.filter(f => f.a !== undefined);
+const lo = f => val(f.min ?? f.a, P), hi = f => val(f.b, P);
+
+function sync(skip) {                            // dai parametri ai controlli
+  for (const f of NUM) {
+    const n = $('f_' + f.k), s = $('s_' + f.k); P[f.k] = Math.min(hi(f), Math.max(lo(f), P[f.k]));
+    n.min = lo(f); n.max = hi(f);
+    if (n !== skip) { n.value = P[f.k]; n.parentNode.classList.remove('bad'); }
+    if (s) { s.min = lo(f); s.max = Math.max(f.sb || hi(f), P[f.k]); s.value = P[f.k]; s.style.setProperty('--p', (s.value - s.min) / (s.max - s.min) * 100 + '%'); }
+  }
+  for (const k of SW) $('f_' + k).checked = P[k];
+  document.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-checked', P[b.dataset.k] === b.dataset.v));
+  for (const f of FIELDS) {
+    const w = $('w_' + f.k); if (f.show) w.hidden = !f.show(P);
+    if (f.en) { const off = !P[f.en]; w.classList.toggle('off', off); w.querySelectorAll('input,button').forEach(e => e.disabled = off); }
+  }
+  $('h__kerf').textContent = !P.kerfOn ? t('Disattivata: le linee sono esportate alla misura nominale.') : P.kerfMode === 'single' ? t('Corregge i bordi esterni. Fra i pezzi resta un gioco pari al kerf.') : t('Ogni pezzo è allargato di metà kerf e disposto da solo sul foglio.');
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', ui.view === b.dataset.view));
+  $('auto').checked = ui.auto;
+}
+
+/* ---------------- Calcolo ---------------- */
+let model, doc, ms = 0, timer = 0, pending = false, fitNext = true, lastSize = '';
+const show = { ENG:true, NUM:true, INT:true, EXT:true };
+function compute() {
+  clearTimeout(timer); timer = 0;
+  const t0 = performance.now();
+  try {
+    const m = Core.generate({ ...P }), d = Core.compose(m); model = m; doc = d;
+  } catch (e) { console.error(e); msg(t('Errore di calcolo: prova a cambiare i parametri'), true); return false; }
+  ms = performance.now() - t0; pending = false; document.body.classList.remove('pending');
+  for (const i of doc.items) i.path = new Path2D(Core.pathData(i));
+  doc.pieces.forEach(p => { p.bb = Core.bbox(p.poly); p.path = new Path2D('M' + p.poly.map(q => q[0] + ' ' + q[1]).join('L') + 'Z'); });
+  hover = -1;
+  const size = doc.W.toFixed(2) + 'x' + doc.H.toFixed(2); if (size !== lastSize && autoFit) fitNext = true; lastSize = size;
+  report(); msg(t('Calcolato in {0} ms', Math.round(ms))); draw(); return true;
+}
+function changed(skip) {
+  sync(skip); save();
+  if (!ui.auto) { pending = true; document.body.classList.add('pending'); msg(t('Modifiche in sospeso: premi Ricalcola')); return; }
+  clearTimeout(timer); timer = setTimeout(compute, ms > 60 ? 160 : 12);
+}
+const msg = (t, bad) => { $('stMsg').textContent = t; $('stMsg').classList.toggle('bad', !!bad); };
+
+const IC = { ok:'<path d="M3 8.500l3.300 3.300L13 5"/>', warn:'<path d="M8 2l6.500 11.500h-13zM8 6.500v3.500M8 11.900v.01"/>', err:'<path d="M4 4l8 8M12 4l-8 8"/>', note:'<circle cx="8" cy="8" r="6"/><path d="M8 7.500v3.500M8 5v.01"/>' };
+function report() {
+  const q = model.qa, p = model.p, sep = p.kerfOn && p.kerfMode === 'separate';
+  const f = model.faces, areas = f.map(x => x.area), mean = Math.sqrt(areas.reduce((a, b) => a + b, 0) / f.length);
+  const o = model.outline;
+  $('res').innerHTML = [[t('Pezzi'), f.length], [t('Puzzle'), o.kind === 'circle' ? `Ø ${nx(2 * o.R)} mm` : `${nx(o.w)} × ${nx(o.h)} mm`], [t('Foglio'), `${nx(doc.W)} × ${nx(doc.H)} mm`], [t('Lato medio'), nf(mean) + ' mm'], [t('Taglio'), nf(doc.cut / 1000, 2) + ' m'], ...(doc.eng ? [[t('Incisione'), nf(doc.eng / 1000, 2) + ' m']] : []), [t('Tracciati'), doc.items.length]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  const C = [], add = (s, t, d) => C.push(`<li class="${s}">${svgI(IC[s], '0 0 16 16', 1.800)}<div><b>${t}</b><span>${d}</span></div></li>`);
+  add(q.duplicates ? 'err' : 'ok', q.duplicates ? t('Linee doppie') : t('Nessuna linea doppia'), q.duplicates ? t('{0} tratti sovrapposti', q.duplicates) : sep ? t('Ogni pezzo ha il suo contorno') : t('Ogni bordo condiviso è tagliato una volta'));
+  const cr = q.crossings + (q.badOffsets || 0); add(cr ? 'err' : 'ok', cr ? t('Tagli che si incrociano') : t('Nessun incrocio'), cr ? t('{0} incroci: riduci gli incastri', cr) : t('I tagli si toccano solo nei vertici'));
+  const cl = q.components === 1 && !q.slits && q.areaError < 1e-4 && (!q.expect || q.expect === f.length);
+  add(cl ? 'ok' : 'err', cl ? t('Tutti i pezzi si staccano') : t('Pezzi non chiusi'), cl ? t('{0} contorni chiusi', f.length) : t('Cambia seme o suddivisione'));
+  if (q.tabs) {
+    const play = sep ? p.clearance : p.kerf, good = q.undercut > play;
+    add(good ? 'ok' : 'warn', good ? t('Gli incastri tengono') : t('Tenuta debole'), t('Aggancio minimo {0} mm, gioco {1} mm', nf(q.undercut, 2), nf(play, 2)));
+    if (q.reduced) add('note', t('{0} incastri ridotti', q.reduced), t('Per lasciare almeno {0} mm di materiale', nf(model.wall)));
+  } else add('note', t('Nessun incastro'), t('I pezzi sono solo accostati'));
+  if (q.dropped) add('warn', t('{0} lati senza incastro', q.dropped), t('Troppo corti per un incastro resistente'));
+  if (p.numbers) {
+    if (q.numMissing) add('warn', t('{0} pezzi senza numero', q.numMissing), t('Troppo stretti per cifre leggibili'));
+    else add(q.numSmall ? 'note' : 'ok', t('Tutti i pezzi sono numerati'), q.numSmall ? t('{0} numeri rimpiccioliti per starci', q.numSmall) : t('Da 1 a {0}, lontano dai tagli', f.length));
+  }
+  if (q.radiusLimited !== null) add('note', t('Raccordo limitato a {0} mm', nx(q.radiusLimited)), t('Di più taglierebbe i pezzi vicini'));
+  $('chk').innerHTML = C.join('');
+  const fr = doc.frame;
+  $('h__conc').textContent = !fr ? '' : fr.circle ? t('Cerchi concentrici: raggio interno {0}, esterno {1} mm.', nx(fr.inner), nx(fr.outer)) : fr.inner === null ? t('Raccordo esterno {0} mm. Il bordo interno segue gli esagoni.', nx(fr.outer)) : t('Raccordi concentrici: interno {0} + {1} = esterno {2} mm.', nx(fr.inner), nx(p.frameW), nx(fr.outer));
+  $('lay').innerHTML = [['ENG', t('Incisione')], ['NUM', t('Numeri')], ['INT', t('Taglio interno')], ['EXT', t('Bordo e cornice')]].map(([k, n]) => { const c = k === 'NUM' ? (p.numbers ? f.length - q.numMissing : 0) : doc.items.filter(i => i.layer === k).length; return c ? `<label><input type="checkbox" data-l="${k}" ${show[k] ? 'checked' : ''}><i style="background:${Core.LAYERS[k].color}"></i>${n}<em>${c}</em></label>` : ''; }).join('');
+}
+
+/* ---------------- Anteprima ---------------- */
+const cv = $('cv'), cx = cv.getContext('2d'), RU = 22;
+let Z = 1, ox = 0, oy = 0, VW = 0, VH = 0, dpr = 1, hover = -1, autoFit = true, queued = false, css = {};
+const WOOD = ['#e8d3ae', '#dfc497', '#efdfc2', '#d6b885', '#e4cba0', '#f2e6cf', '#dbbf90'];
+function readCss() { const s = getComputedStyle(document.documentElement); for (const k of ['bg', 'grid', 'paper', 'panel', 'line', 'mute', 'acc']) css[k] = s.getPropertyValue('--' + k).trim(); }
+function fit() { const m = 30, top = VW > 500 ? 34 : 44; Z = Math.min((VW - RU - 2 * m) / doc.W, (VH - RU - 2 * m - top) / doc.H); Z = Math.max(0.02, Z); ox = RU + (VW - RU - doc.W * Z) / 2; oy = RU + top + (VH - RU - top - doc.H * Z) / 2; autoFit = true; }
+function zoomAt(k, x, y) { const n = Math.min(400, Math.max(0.05, Z * k)); ox = x - (x - ox) * n / Z; oy = y - (y - oy) * n / Z; Z = n; autoFit = false; draw(); }
+const draw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; paint(); }); } };
+function paint() {
+  if (!doc || !VW) return;
+  if (fitNext) { fit(); fitNext = false; }
+  const c = cx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = css.bg; c.fillRect(0, 0, VW, VH);
+  const step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(s => s * Z >= 48) || 1000;
+  c.strokeStyle = css.grid; c.lineWidth = 1; c.beginPath();
+  for (let v = Math.ceil((RU - ox) / Z / step) * step; ox + v * Z < VW; v += step) { const x = Math.round(ox + v * Z) + .5; c.moveTo(x, 0); c.lineTo(x, VH); }
+  for (let v = Math.ceil((RU - oy) / Z / step) * step; oy + v * Z < VH; v += step) { const y = Math.round(oy + v * Z) + .5; c.moveTo(0, y); c.lineTo(VW, y); }
+  c.stroke();
+  c.save(); c.shadowColor = '#0004'; c.shadowBlur = 18; c.shadowOffsetY = 4; c.fillStyle = css.paper; const m = 6;
+  c.fillRect(ox - m, oy - m, doc.W * Z + 2 * m, doc.H * Z + 2 * m); c.restore();
+  c.setTransform(dpr * Z, 0, 0, dpr * Z, dpr * ox, dpr * oy); c.lineCap = c.lineJoin = 'round';
+  const pcs = ui.view === 'pieces';
+  if (pcs) {
+    const ring = doc.items.find(i => i.role === 'outer'), inn = doc.items.find(i => i.role === 'inner'), bs = doc.items.find(i => i.role === 'base');
+    if (ring && inn) { const r = new Path2D(ring.path); r.addPath(inn.path); c.fillStyle = '#b98f5c'; c.fill(r, 'evenodd'); }
+    if (bs) { c.fillStyle = '#c9a26f'; c.fill(bs.path); }
+    doc.pieces.forEach(p => { c.fillStyle = WOOD[p.tone]; c.fill(p.path); });
+  }
+  if (doc.pieces[hover]) { c.fillStyle = css.acc; c.globalAlpha = .22; c.fill(doc.pieces[hover].path); c.globalAlpha = 1; }
+  for (const i of doc.items) {
+    if (!show[i.layer]) continue;
+    c.strokeStyle = pcs ? (i.layer === 'ENG' ? '#7a5a35' : i.layer === 'NUM' ? '#0b6b2a' : '#4a3116') : Core.LAYERS[i.layer].color; c.lineWidth = (i.layer === 'EXT' ? 1.6 : i.layer === 'ENG' ? 1 : i.layer === 'NUM' ? 1.5 : 1.25) / Z; c.stroke(i.path);
+  }
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = css.panel; c.fillRect(0, 0, VW, RU); c.fillRect(0, 0, RU, VH);
+  c.strokeStyle = css.line; c.beginPath(); c.moveTo(0, RU + .5); c.lineTo(VW, RU + .5); c.moveTo(RU + .5, 0); c.lineTo(RU + .5, VH); c.stroke();
+  c.fillStyle = css.mute; c.strokeStyle = css.mute; c.font = '10px "Segoe UI",system-ui,sans-serif'; c.textBaseline = 'top'; c.beginPath();
+  const sub = step / 5;
+  for (let n = Math.ceil((RU - ox) / Z / sub); ox + n * sub * Z < VW; n++) { const x = Math.round(ox + n * sub * Z) + .5, M = n % 5 === 0; c.moveTo(x, RU); c.lineTo(x, RU - (M ? 9 : 4)); if (M) c.fillText(String(Math.round(n * sub)), x + 3, 3); }
+  for (let n = Math.ceil((RU - oy) / Z / sub); oy + n * sub * Z < VH; n++) { const y = Math.round(oy + n * sub * Z) + .5, M = n % 5 === 0; c.moveTo(RU, y); c.lineTo(RU - (M ? 9 : 4), y); if (M) { c.save(); c.translate(3, y - 3); c.rotate(-Math.PI / 2); c.fillText(String(Math.round(n * sub)), 0, 0); c.restore(); } }
+  c.stroke(); c.fillStyle = css.panel; c.fillRect(0, 0, RU, RU);
+  $('zv').textContent = Math.round(Z / (96 / 25.4) * 100) + '%';
+}
+function resize() { const r = cv.getBoundingClientRect(); if (!r.width) return; VW = r.width; VH = r.height; dpr = window.devicePixelRatio || 1; cv.width = Math.round(VW * dpr); cv.height = Math.round(VH * dpr); if (autoFit) fitNext = true; paint(); }
+new ResizeObserver(resize).observe($('view'));
+
+const ptr = new Map(); let pinch = 0;
+const loc = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), ...loc(e)); }, { passive:false });
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, loc(e)); cv.classList.add('drag'); });
+cv.addEventListener('pointermove', e => {
+  const q = loc(e), o = ptr.get(e.pointerId);
+  if (o) {
+    ptr.set(e.pointerId, q);
+    if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; }
+    else { ox += q[0] - o[0]; oy += q[1] - o[1]; autoFit = false; draw(); }
+    return;
+  }
+  if (!doc) return;
+  const x = (q[0] - ox) / Z, y = (q[1] - oy) / Z; $('stPos').textContent = `X ${nf(x)}  Y ${nf(y)} mm`;
+  const h = doc.pieces.findIndex(p => x >= p.bb[0] && x <= p.bb[2] && y >= p.bb[1] && y <= p.bb[3] && Core.inPoly(p.poly, [x, y]));
+  if (h !== hover) { hover = h; const p = doc.pieces[h]; $('stPc').textContent = p ? t('Pezzo{0}: {1} × {2} mm, {3} cm²', p.num ? ' ' + p.num : '', nf(p.bb[2] - p.bb[0]), nf(p.bb[3] - p.bb[1]), nf(p.area / 100)) : ''; draw(); }
+});
+const up = e => { ptr.delete(e.pointerId); pinch = 0; if (!ptr.size) cv.classList.remove('drag'); };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('pointerleave', () => { if (hover >= 0) { hover = -1; $('stPc').textContent = ''; draw(); } });
+
+/* ---------------- Eventi ---------------- */
+for (const f of NUM) {
+  const n = $('f_' + f.k), s = $('s_' + f.k), int = !f.s || f.s >= 1;
+  n.addEventListener('input', () => { const v = parseFloat(n.value), ok = v >= lo(f) && v <= hi(f) && (!int || Number.isInteger(v)); n.parentNode.classList.toggle('bad', !ok); if (ok) { P[f.k] = v; changed(n); } });
+  n.addEventListener('change', () => { let v = parseFloat(n.value); if (!Number.isFinite(v)) v = P[f.k]; P[f.k] = Math.min(hi(f), Math.max(lo(f), int ? Math.round(v) : v)); changed(); });
+  if (s) s.addEventListener('input', () => { P[f.k] = parseFloat(s.value); changed(); });
+}
+for (const k of SW) $('f_' + k).addEventListener('change', e => { P[k] = e.target.checked; changed(); });
+$('form').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b && !b.disabled) { P[b.dataset.k] = b.dataset.v; changed(); } });
+$('form').addEventListener('keydown', e => {
+  const b = e.target.closest('[role=radio]'), d = { ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1 }[e.key]; if (!b || !d) return;
+  e.preventDefault(); const l = [...b.parentNode.children], n = l[(l.indexOf(b) + d + l.length) % l.length]; n.focus(); n.click();
+});
+$('lay').addEventListener('change', e => { show[e.target.dataset.l] = e.target.checked; draw(); });
+$('modes').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) { ui.view = b.dataset.view; sync(); save(); draw(); } });
+const vary = () => { P.seed = 1 + Math.floor(Math.random() * 99999); sync(); save(); compute(); };
+$('recalc').onclick = compute; $('vary').onclick = vary;
+$('auto').onchange = e => { ui.auto = e.target.checked; save(); if (ui.auto ? pending : timer) compute(); };
+$('fit').onclick = () => { fit(); draw(); };
+$('zi').onclick = () => zoomAt(1.3, VW / 2, VH / 2); $('zo').onclick = () => zoomAt(1 / 1.3, VW / 2, VH / 2);
+$('reset').onclick = () => { P = { ...DEF }; autoFit = true; sync(); save(); compute(); };
+$('lang').onchange = e => { ui.lang = e.target.value; save(); applyLang(); sync(); if (model) report(); msg(pending ? t('Modifiche in sospeso: premi Ricalcola') : ''); };
+$('help').onclick = () => $('dlg').showModal();
+const applyTheme = () => { document.documentElement.dataset.theme = ui.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); readCss(); draw(); };
+$('theme').onclick = () => { ui.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || $('dlg').open || /INPUT/.test(e.target.tagName) && e.target.type === 'number') return;
+  const a = { f:() => $('fit').click(), r:compute, n:vary }[e.key.toLowerCase()]; if (a) { e.preventDefault(); a(); }
+});
+function download(ext) {
+  if (pending && !compute()) return;
+  if (!doc.items.some(i => show[i.layer])) { msg(t('Attiva almeno un livello da esportare'), true); return; }
+  const p = model.p, name = t({ classic:'Classico', hex:'Esagoni', circular:'Cerchio', celtic:'Celtico', voronoi:'Voronoi' }[p.type]).toLowerCase();
+  const note = `LaserPuzzle, ${JSON.stringify(p).replace(/"/g, '')}`;
+  const names = ui.lang === 'en' ? { ENG:'ENGRAVING', NUM:'NUMBERS', INT:'INNER_CUT', EXT:'OUTER_CUT' } : undefined;
+  const text = ext === 'svg' ? Core.toSVG(doc, show, note, names) : Core.toDXF(doc, show, names);
+  const a = document.createElement('a'), file = `puzzle_${name}_${Math.round(doc.W)}x${Math.round(doc.H)}mm_${p.seed}.${ext}`;
+  a.href = URL.createObjectURL(new Blob([text], { type: ext === 'svg' ? 'image/svg+xml' : 'application/dxf' })); a.download = file;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  msg(t('Esportato {0}', file));
+}
+$('svg').onclick = () => download('svg'); $('dxf').onclick = () => download('dxf');
+
+applyLang(); applyTheme(); sync(); compute();
+})();
+</script>
+</body>
+</html>
