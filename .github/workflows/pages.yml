@@ -1,4 +1,4 @@
-# Pubblica LaserPuzzle.html come sito su GitHub Pages
+# Pubblica Puzzlaser.html come sito su GitHub Pages
 name: Pages
 on:
   push:
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
-    if: github.repository == 'giacomopeli/laserpuzzle'
+    if: github.repository == 'giacomopeli/puzzlaser'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

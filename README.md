@@ -1,14 +1,14 @@
-# LaserPuzzle
+# Puzzlaser
 
 Vector puzzle generator for laser cutting. Pick a shape, size and tab style, check the result in the live preview, and export an SVG or DXF file in real millimetres.
 
 It runs in the browser with no installation, no connection and no external libraries: the whole application is a single HTML file. All calculations happen on your device and nothing is uploaded.
 
-### [Open LaserPuzzle online](https://giacomopeli.github.io/laserpuzzle/)
+### [Open Puzzlaser online](https://giacomopeli.github.io/puzzlaser/)
 
-### [Download LaserPuzzle-1.1.0.exe for Windows](https://github.com/giacomopeli/laserpuzzle/releases/download/v1.1.0/LaserPuzzle-1.1.0.exe)
+### [Download Puzzlaser-1.2.0.exe for Windows](https://github.com/giacomopeli/puzzlaser/releases/download/v1.2.0/Puzzlaser-1.2.0.exe)
 
-To keep an offline copy for any system: [LaserPuzzle-1.1.0.html](https://github.com/giacomopeli/laserpuzzle/releases/download/v1.1.0/LaserPuzzle-1.1.0.html). Earlier versions: [all releases](https://github.com/giacomopeli/laserpuzzle/releases).
+To keep an offline copy for any system: [Puzzlaser-1.2.0.html](https://github.com/giacomopeli/puzzlaser/releases/download/v1.2.0/Puzzlaser-1.2.0.html). Earlier versions: [all releases](https://github.com/giacomopeli/puzzlaser/releases).
 
 ![Classic puzzle with numbered pieces](docs/images/classic.png)
 
@@ -43,7 +43,7 @@ To keep an offline copy for any system: [LaserPuzzle-1.1.0.html](https://github.
 
 ## Usage
 
-1. Open the [online version](https://giacomopeli.github.io/laserpuzzle/), or download the Windows executable or the HTML page.
+1. Open the [online version](https://giacomopeli.github.io/puzzlaser/), or download the Windows executable or the HTML page.
 2. Choose the puzzle type and adjust the settings.
 3. Check the panel on the right, which reports any problems before cutting.
 4. Export to SVG or DXF.
@@ -80,7 +80,7 @@ To build it from source, run `windows/crea-exe.cmd`, which uses the compiler inc
 Requires [Node.js](https://nodejs.org); there are no dependencies to install.
 
 ```bash
-npm run build   # rebuilds LaserPuzzle.html
+npm run build   # rebuilds Puzzlaser.html
 npm test        # geometry engine and browser tests
 ```
 
@@ -102,9 +102,9 @@ The classic tab curve comes from [Draradech's jigsaw puzzle generator](https://g
 
 ## License
 
-Copyright 2026 Giacomo Peli. LaserPuzzle is free and open source software released under the [Apache License 2.0](LICENSE): you may use, modify and redistribute it, including commercially.
+Copyright 2026 Giacomo Peli. Puzzlaser is free and open source software released under the [Apache License 2.0](LICENSE): you may use, modify and redistribute it, including commercially.
 
-**Attribution is required.** If you redistribute LaserPuzzle or a modified version of it, you must:
+**Attribution is required.** If you redistribute Puzzlaser or a modified version of it, you must:
 
 - keep the copyright and license notices;
 - include the attribution contained in the [NOTICE](NOTICE) file;

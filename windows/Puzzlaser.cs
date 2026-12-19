@@ -1,4 +1,4 @@
-// Avvia LaserPuzzle in una finestra dedicata di Chrome (o Edge).
+// Avvia Puzzlaser in una finestra dedicata di Chrome (o Edge).
 // La pagina HTML è incorporata nell'exe.
 using System;
 using System.Diagnostics;
@@ -7,8 +7,8 @@ using System.Reflection;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("LaserPuzzle")]
-[assembly: AssemblyProduct("LaserPuzzle")]
+[assembly: AssemblyTitle("Puzzlaser")]
+[assembly: AssemblyProduct("Puzzlaser")]
 [assembly: AssemblyCopyright("Copyright 2026 Giacomo Peli - Apache License 2.0")]
 
 static class Program
@@ -18,9 +18,9 @@ static class Program
     {
         try
         {
-            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LaserPuzzle");
+            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Puzzlaser");
             Directory.CreateDirectory(dir);
-            string page = Path.Combine(dir, "LaserPuzzle.html");
+            string page = Path.Combine(dir, "Puzzlaser.html");
             byte[] data;
             using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("app.html"))
             using (MemoryStream m = new MemoryStream()) { s.CopyTo(m); data = m.ToArray(); }
@@ -37,7 +37,7 @@ static class Program
         }
         catch (Exception e)
         {
-            MessageBox.Show("Impossibile avviare LaserPuzzle.\n\n" + e.Message, "LaserPuzzle", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("Impossibile avviare Puzzlaser.\n\n" + e.Message, "Puzzlaser", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 

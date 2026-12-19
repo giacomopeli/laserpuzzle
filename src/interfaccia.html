@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
-  LaserPuzzle __VERSIONE__
-  Copyright 2026 Giacomo Peli - https://github.com/giacomopeli/laserpuzzle
+  Puzzlaser __VERSIONE__
+  Copyright 2026 Giacomo Peli - https://github.com/giacomopeli/puzzlaser
   Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
   Redistributed or modified versions must keep this notice and the NOTICE file.
 -->
@@ -9,7 +9,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LaserPuzzle</title>
+<title>Puzzlaser</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%230d6b63%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M13%2022h13a7.500%207.500%200%201%201%2012%200h11v11a7.500%207.500%200%201%200%200%2012v7H13z%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{color-scheme:light;--bg:#dfe3e3;--panel:#f8f9f8;--raise:#fff;--line:#d0d6d5;--soft:#e9eded;--text:#1b2324;--mute:#5a6769;--acc:#0d6b63;--acc-h:#0a564f;--on-acc:#fff;--ok:#1d7a3e;--warn:#965a00;--err:#b3261e;--grid:#cbd1d1;--paper:#fffefb;--shadow:0 1px 2px #0b1a1a1f,0 10px 30px #0b1a1a24}
@@ -116,7 +116,7 @@ dialog form{text-align:right;margin-top:16px}dialog a{color:var(--acc)}
 <header>
   <div class="brand">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h18v16H3zM12 4v4.2c-1.6-1-3.6-.2-3.6 1.8s2 2.800 3.600 1.800V20M3 12h5.500M15.500 12H21"/></svg>
-    <span>LaserPuzzle</span>
+    <span>Puzzlaser</span>
   </div>
   <select class="btn" id="lang" aria-label="Lingua"><option value="it">Italiano</option><option value="en">English</option></select>
   <button class="btn ico" id="theme" title="Tema chiaro / scuro" aria-label="Cambia tema"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
@@ -169,7 +169,7 @@ dialog form{text-align:right;margin-top:16px}dialog a{color:var(--acc)}
     <li><b>Pezzi separati</b>: ogni pezzo è distanziato e allargato di metà kerf, per un incastro preciso. Richiede più materiale e più tempo. Il gioco indica quanto lasco deve essere l'incastro.</li>
   </ol>
   <h3>Crediti</h3>
-  <p><a href="https://github.com/giacomopeli/laserpuzzle" target="_blank" rel="noopener">LaserPuzzle</a> __VERSIONE__, © 2026 Giacomo Peli. Software open source con licenza Apache 2.0.</p>
+  <p><a href="https://github.com/giacomopeli/puzzlaser" target="_blank" rel="noopener">Puzzlaser</a> __VERSIONE__, © 2026 Giacomo Peli. Software open source con licenza Apache 2.0.</p>
   <p>La curva dell'incastro classico viene dal generatore di <a href="https://github.com/Draradech/jigsaw" target="_blank" rel="noopener">Draradech</a>.</p>
   </div>
   <div lang="en" hidden>
@@ -186,7 +186,7 @@ dialog form{text-align:right;margin-top:16px}dialog a{color:var(--acc)}
     <li><b>Separate pieces</b>: each piece is spaced apart and enlarged by half the kerf, for a precise fit. It takes more material and time. Clearance sets how loose the fit should be.</li>
   </ol>
   <h3>Credits</h3>
-  <p><a href="https://github.com/giacomopeli/laserpuzzle" target="_blank" rel="noopener">LaserPuzzle</a> __VERSIONE__, © 2026 Giacomo Peli. Open source software under the Apache License 2.0.</p>
+  <p><a href="https://github.com/giacomopeli/puzzlaser" target="_blank" rel="noopener">Puzzlaser</a> __VERSIONE__, © 2026 Giacomo Peli. Open source software under the Apache License 2.0.</p>
   <p>The classic tab curve comes from the generator by <a href="https://github.com/Draradech/jigsaw" target="_blank" rel="noopener">Draradech</a>.</p>
   </div>
   <form method="dialog"><button class="btn pri" id="dlgClose">Chiudi</button></form>
@@ -200,7 +200,7 @@ dialog form{text-align:right;margin-top:16px}dialog a{color:var(--acc)}
 'use strict';
 const $ = id => document.getElementById(id);
 const DEF = { type:'classic', w:200, h:150, cols:6, rows:4, diameter:200, rings:3, sectors:6, hub:28, hole:0, adaptive:true, pieces:30, regular:50, band:42, breaks:15, symmetry:true, engrave:true, hexEdge:'trim', hexRegular:false, radius:4, tabStyle:'classic', tabSize:20, jitter:4, seed:42, wall:2, frame:true, frameW:12, base:false, kerfOn:false, kerf:0.15, kerfMode:'single', clearance:0.05, spacing:3, numbers:false, numSize:5 };
-const KEY = 'laserpuzzle-1';
+const KEY = 'puzzlaser-1';
 let P = { ...DEF }, ui = { view:'lines', auto:true, theme:null };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { for (const k in DEF) if (typeof s.P[k] === typeof DEF[k]) P[k] = s.P[k]; Object.assign(ui, s.ui); } } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ P, ui })); } catch {} };
@@ -353,7 +353,7 @@ function applyLang() {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (w.nextNode()) {
       const n = w.currentNode, k = n.data.trim();
-      if (/\p{L}{3}/u.test(k) && k !== 'LaserPuzzle' && !n.parentNode.closest('script,style,option,div[lang],#h__kerf,#h__conc,#res,#chk,#lay,footer')) FIXED.set(n, n.data);
+      if (/\p{L}{3}/u.test(k) && k !== 'Puzzlaser' && !n.parentNode.closest('script,style,option,div[lang],#h__kerf,#h__conc,#res,#chk,#lay,footer')) FIXED.set(n, n.data);
     }
     document.querySelectorAll('[title],[aria-label]').forEach(e => ['title', 'aria-label'].forEach(a => { if (e.hasAttribute(a)) FIXED.set({ e, a }, e.getAttribute(a)); }));
   }
@@ -591,7 +591,7 @@ function download(ext) {
   if (pending && !compute()) return;
   if (!doc.items.some(i => show[i.layer])) { msg(t('Attiva almeno un livello da esportare'), true); return; }
   const p = model.p, name = t({ classic:'Classico', hex:'Esagoni', circular:'Cerchio', celtic:'Celtico', voronoi:'Voronoi' }[p.type]).toLowerCase();
-  const note = `LaserPuzzle, ${JSON.stringify(p).replace(/"/g, '')}`;
+  const note = `Puzzlaser, ${JSON.stringify(p).replace(/"/g, '')}`;
   const names = ui.lang === 'en' ? { ENG:'ENGRAVING', NUM:'NUMBERS', INT:'INNER_CUT', EXT:'OUTER_CUT' } : undefined;
   const text = ext === 'svg' ? Core.toSVG(doc, show, note, names) : Core.toDXF(doc, show, names);
   const a = document.createElement('a'), file = `puzzle_${name}_${Math.round(doc.W)}x${Math.round(doc.H)}mm_${p.seed}.${ext}`;

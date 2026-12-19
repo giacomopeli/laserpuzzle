@@ -8,7 +8,7 @@ permissions:
   contents: write
 jobs:
   release:
-    if: github.repository == 'giacomopeli/laserpuzzle'
+    if: github.repository == 'giacomopeli/puzzlaser'
     runs-on: windows-latest
     defaults:
       run:
@@ -30,6 +30,6 @@ jobs:
           git diff --exit-code
           node tests/motore.js
           cmd //c "windows\\crea-exe.cmd auto"
-          cp LaserPuzzle.html "LaserPuzzle-$v.html"
-          gh release create "v$v" "LaserPuzzle-$v.exe" "LaserPuzzle-$v.html" --target "$GITHUB_SHA" --title "LaserPuzzle $v" \
-            --notes "**LaserPuzzle-$v.exe**: for Windows 10 and 11. **LaserPuzzle-$v.html**: the same application, to open in a browser on any system."
+          cp Puzzlaser.html "Puzzlaser-$v.html"
+          gh release create "v$v" "Puzzlaser-$v.exe" "Puzzlaser-$v.html" --target "$GITHUB_SHA" --title "Puzzlaser $v" \
+            --notes "**Puzzlaser-$v.exe**: for Windows 10 and 11. **Puzzlaser-$v.html**: the same application, to open in a browser on any system."

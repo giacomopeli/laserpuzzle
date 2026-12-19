@@ -22,7 +22,7 @@ const exportPage = ('<body><pre id=o></pre><script>const T='+JSON.stringify(out)
 let e=0;for(const k in t.len)e=Math.max(e,Math.abs(t.len[k]/L[k]-1));const mm=px.width/96*25.4;const bad=e>2e-3||Math.abs(mm-t.W)>.05||Math.abs(bb.x+bb.width-t.box[2])>.02||Math.abs(bb.x-t.box[0])>.02||Math.abs(bb.height-(t.box[3]-t.box[1]))>.02||Object.keys(t.len).length!=Object.keys(L).length||t.num!=t.items;ko+=bad;s+=(bad?'KO ':'ok ')+t.n+' foglio '+t.W.toFixed(2)+'x'+t.H.toFixed(2)+' svg reale '+mm.toFixed(2)+'mm box svg '+[bb.x,bb.y,bb.width,bb.height].map(x=>x.toFixed(2))+' dxf '+t.box+' scarto lungh '+(e*100).toFixed(3)+'%\\n';d.remove()}document.getElementById('o').textContent=s+'KO='+ko;</script>`);
 
 /* ---- 2. Interfaccia ---- */
-let h = fs.readFileSync(path.join(root, 'LaserPuzzle.html'), 'utf8');
+let h = fs.readFileSync(path.join(root, 'Puzzlaser.html'), 'utf8');
 h=h.replace('</body>',()=>`<script>
 const R=[],$=i=>document.getElementById(i),w=ms=>new Promise(r=>setTimeout(r,ms)),T=(n,c)=>R.push((c?'ok ':'KO ')+n);
 window.onerror=(m)=>R.push('KO errore '+m);const dl=[];const oc=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){dl.push(this.download)};
@@ -53,7 +53,7 @@ $('reset').click();await w(300);T('ripristina',$('f_cols').value==='6');
 const o=document.createElement('pre');o.id='OUT';o.textContent='\\n'+R.join('\\n')+'\\n';document.body.append(o)})()</`+`script></body>`);
 
 /* ---- Esecuzione ---- */
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'laserpuzzle-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'puzzlaser-'));
 const run = (name, html) => new Promise((ok, ko) => {
   const f = path.join(tmp, name + '.html'); fs.writeFileSync(f, html);
   execFile(found, ['--headless=new', '--disable-gpu', '--no-first-run', '--user-data-dir=' + path.join(tmp, name), '--window-size=1440,900', '--virtual-time-budget=30000', '--dump-dom', pathToFileURL(f).href],
