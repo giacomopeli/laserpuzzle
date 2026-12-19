@@ -2,11 +2,13 @@
 
 Vector puzzle generator for laser cutting. Pick a shape, size and tab style, check the result in the live preview, and export an SVG or DXF file in real millimetres.
 
-It runs in the browser with no installation, no connection and no external libraries: the whole application is a single HTML file.
+It runs in the browser with no installation, no connection and no external libraries: the whole application is a single HTML file. All calculations happen on your device and nothing is uploaded.
+
+### [Open LaserPuzzle online](https://giacomopeli.github.io/laserpuzzle/)
 
 ### [Download LaserPuzzle-1.1.0.exe for Windows](https://github.com/giacomopeli/laserpuzzle/releases/download/v1.1.0/LaserPuzzle-1.1.0.exe)
 
-For macOS, Linux, or to use it in a browser: [LaserPuzzle-1.1.0.html](https://github.com/giacomopeli/laserpuzzle/releases/download/v1.1.0/LaserPuzzle-1.1.0.html). Earlier versions: [all releases](https://github.com/giacomopeli/laserpuzzle/releases).
+To keep an offline copy for any system: [LaserPuzzle-1.1.0.html](https://github.com/giacomopeli/laserpuzzle/releases/download/v1.1.0/LaserPuzzle-1.1.0.html). Earlier versions: [all releases](https://github.com/giacomopeli/laserpuzzle/releases).
 
 ![Classic puzzle with numbered pieces](docs/images/classic.png)
 
@@ -41,7 +43,7 @@ For macOS, Linux, or to use it in a browser: [LaserPuzzle-1.1.0.html](https://gi
 
 ## Usage
 
-1. Download and open the Windows executable, or open the HTML page in a recent browser.
+1. Open the [online version](https://giacomopeli.github.io/laserpuzzle/), or download the Windows executable or the HTML page.
 2. Choose the puzzle type and adjust the settings.
 3. Check the panel on the right, which reports any problems before cutting.
 4. Export to SVG or DXF.
