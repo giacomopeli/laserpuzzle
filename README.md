@@ -6,9 +6,9 @@ It runs in the browser with no installation, no connection and no external libra
 
 ### [Open Puzzlaser online](https://giacomopeli.github.io/puzzlaser/)
 
-### [Download Puzzlaser-1.2.0.exe for Windows](https://github.com/giacomopeli/puzzlaser/releases/download/v1.2.0/Puzzlaser-1.2.0.exe)
+### [Download Puzzlaser-1.4.0.exe for Windows](https://github.com/giacomopeli/puzzlaser/releases/download/v1.4.0/Puzzlaser-1.4.0.exe)
 
-To keep an offline copy for any system: [Puzzlaser-1.2.0.html](https://github.com/giacomopeli/puzzlaser/releases/download/v1.2.0/Puzzlaser-1.2.0.html). Earlier versions: [all releases](https://github.com/giacomopeli/puzzlaser/releases).
+To keep an offline copy for any system: [Puzzlaser-1.4.0.html](https://github.com/giacomopeli/puzzlaser/releases/download/v1.4.0/Puzzlaser-1.4.0.html). Earlier versions: [all releases](https://github.com/giacomopeli/puzzlaser/releases).
 
 ![Classic puzzle with numbered pieces](docs/images/classic.png)
 
@@ -27,6 +27,14 @@ To keep an offline copy for any system: [Puzzlaser-1.2.0.html](https://github.co
 **Tabs.** Classic, dovetail, arrow or straight cut, with adjustable size and irregularity. Tabs that come too close to another cut are reduced automatically to preserve the minimum material thickness.
 
 **Frame.** Adjustable thickness, concentric inner and outer corner radii, and an optional backing board.
+
+**Starter tabs.** Optional tabs on the puzzle outline, one to four sides, pointing outwards or inwards. With a frame, the pieces that carry them lock into it and show where to start.
+
+**Puzzles from an image.** Load a black and white drawing (PNG, JPG, WebP or SVG) and use it as the outline of the puzzle, engrave it, or both. The margin around the figure is adjustable, small offcuts are merged into the next piece, and the frame can follow the figure or be rectangular. Images never leave your computer.
+
+**Projects.** Save your work to a `.puzzlaser` file, image included, and reopen it later.
+
+**Best variant.** One button tries many variants and keeps the one with the best checks.
 
 **Kerf compensation.** Two methods:
 
@@ -52,6 +60,8 @@ To keep an offline copy for any system: [Puzzlaser-1.2.0.html](https://github.co
 |---|---|
 | `R` | Recalculate |
 | `N` | New variant |
+| `M` | Find the best variant |
+| `Ctrl+S` / `Ctrl+O` | Save / open a project |
 | `F` | Fit the preview to the window |
 
 The same seed with the same settings always produces the same puzzle.
@@ -60,6 +70,7 @@ The same seed with the same settings always produces the same puzzle.
 
 | Colour | Layer | Italian name | Operation |
 |---|---|---|---|
+| Orange `#FF8000` | `DRAWING` | `DISEGNO` | Image engraving, in fill mode (only when an image is used) |
 | Black `#000000` | `ENGRAVING` | `INCISIONE` | Decorative lines |
 | Green `#00E000` | `NUMBERS` | `NUMERAZIONE` | Piece numbers |
 | Red `#FF0000` | `INNER_CUT` | `TAGLIO_INTERNO` | Piece outlines |
@@ -90,6 +101,8 @@ npm test        # geometry engine and browser tests
 | `src/interfaccia.html` | Interface and preview |
 | `scripts/build.js` | Merges the sources into a single file |
 | `tests/motore.js` | 161 setting combinations, several variants each |
+| `tests/tasselli.js` | Starter tabs: over 1,200 combinations |
+| `tests/immagini.js` | Puzzles from images: about 400 combinations |
 | `tests/browser.js` | SVG and DXF comparison, interface tests |
 | `sito/` | Website pages and search engine tags |
 | `windows/` | Executable source and icon |

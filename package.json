@@ -1,11 +1,11 @@
 {
   "name": "puzzlaser",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "description": "Vector puzzle generator for laser cutting, with SVG and DXF export",
   "license": "Apache-2.0",
   "private": true,
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node tests/motore.js && node tests/browser.js"
+    "test": "node tests/motore.js && node tests/tasselli.js && node tests/immagini.js && node tests/browser.js"
   }
 }
